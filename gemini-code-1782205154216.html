@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Tương Tác - Ms Lê Hằng English</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #4834D4;
+            --secondary: #00CEC9;
+            --secondary-dark: #00B894;
+            --accent: #FDCB6E;
+            --correct: #2ECC71;
+            --wrong: #FF7675;
+            --card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(-45deg, #6C5CE7, #00CEC9, #FDCB6E, #6C5CE7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 900;
+        }
+        .brand p {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 700;
+        }
+
+        .exercise-nav {
+            display: flex;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 6px;
+            border-radius: 20px;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            font-weight: 900;
+            color: #475569;
+            cursor: pointer;
+            border-radius: 14px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 0 var(--primary-dark);
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            transition: all 0.1s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-3d-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 0 #00A8A8;
+        }
+        .btn-3d-secondary:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #00A8A8;
+        }
+
+        .btn-3d-accent {
+            background: var(--accent);
+            color: #2D3748;
+            box-shadow: 0 4px 0 #D5A647;
+        }
+        .btn-3d-accent:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #D5A647;
+        }
+
+        #timer-display {
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: #1A202C;
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 14px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 80px);
+        }
+
+        .split-side {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .left-side {
+            border-right: 4px dashed rgba(255,255,255,0.4);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .right-side {
+            background: rgba(248, 250, 252, 0.6);
+            backdrop-filter: blur(12px);
+        }
+
+        .exercise-panel {
+            display: none;
+        }
+        .exercise-panel.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .passage-title {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 6px;
+            display: inline-block;
+        }
+
+        .passage-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #1A202C;
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        .interactive-blank {
+            background: #FEF3C7;
+            border: 2px dashed #D97706;
+            color: #B45309;
+            padding: 2px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin: 2px 4px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .interactive-blank.revealed {
+            background: #D1FAE5;
+            border: 2px solid var(--correct);
+            color: #065F46;
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-translate {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #4A5568;
+            margin-top: 14px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #E2E8F0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-translate:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #E2E8F0;
+        }
+
+        .translation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #F0FDF4;
+            border-left: 5px solid var(--secondary);
+            border-radius: 16px;
+            font-style: italic;
+            color: #14532D;
+            line-height: 1.75;
+            font-weight: 500;
+        }
+
+        .question-header {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #1E293B;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.4;
+        }
+        .badge-ex {
+            background: #EDF2F7;
+            color: #4A5568;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 14px 18px;
+            border-radius: 18px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: left;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: all 0.1s ease;
+            color: #2D3748;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #FAF5FF;
+        }
+        .option-btn.correct {
+            background: #E8F5E9 !important;
+            border-color: var(--correct) !important;
+            box-shadow: 0 4px 0 var(--correct) !important;
+            color: #1B5E20 !important;
+            font-weight: 900;
+        }
+        .option-btn.wrong {
+            background: #FFEBEE !important;
+            border-color: var(--wrong) !important;
+            box-shadow: 0 4px 0 var(--wrong) !important;
+            color: #B71C1C !important;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: #FFFDE7;
+            border-radius: 14px;
+            border-left: 5px solid var(--accent);
+            font-size: 0.95rem;
+            color: #744210;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 32, 44, 0.65);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background: white;
+            padding: 36px;
+            border-radius: 28px;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+            border: 4px solid var(--primary);
+            transform: scale(0.9);
+            animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes modalPop {
+            to { transform: scale(1); }
+        }
+
+        #canvas-confetti {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-confetti"></canvas>
+
+    <header>
+        <div class="brand">
+            <h2>Ms Lê Hằng English 🎯</h2>
+            <p>Hệ thống học tập cô lập dữ liệu tương tác độc lập</p>
+        </div>
+
+        <div class="exercise-nav">
+            <button class="nav-tab active" onclick="switchExercise('14')">Exercise 14</button>
+            <button class="nav-tab" onclick="switchExercise('15')">Exercise 15</button>
+            <button class="nav-tab" onclick="switchExercise('16')">Exercise 16</button>
+            <button class="nav-tab" onclick="switchExercise('17')">Exercise 17</button>
+        </div>
+
+        <div class="timer-container">
+            <button class="btn btn-3d-accent" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ</button>
+            <div id="timer-display">15:00</div>
+        </div>
+        <div>
+            <button class="btn btn-3d-secondary" onclick="submitExam()">NỘP BÀI HỆ THỐNG 🚀</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="split-side left-side">
+            
+            <div id="left-panel-14" class="exercise-panel active">
+                <div class="card">
+                    <h3 class="passage-title">❶ Announcement: A Campaign to Help Homeless People</h3>
+                    <p class="passage-text">
+                        We are starting a new campaign to help homeless people in our city. Many people do not <span class="interactive-blank" data-ans="Have" onclick="revealInlineBlank(this)">[ (1) ? ]</span> food, clothes, or a place to sleep. We want <span class="interactive-blank" data-ans="to collect" onclick="revealInlineBlank(this)">[ (2) ? ]</span> warm clothes, clean blankets, and food. You can also give money or your time to help. Please bring your <span class="interactive-blank" data-ans="Donations" onclick="revealInlineBlank(this)">[ (3) ? ]</span> to the school hall <span class="interactive-blank" data-ans="from" onclick="revealInlineBlank(this)">[ (4) ? ]</span> Monday to Friday, 9 a.m. to 5 p.m. Let’s work together and make a difference. Helping others is a kind and important thing to do. Thank you for your support and care!<br>
+                        <span style="font-weight: 700; color: #718096; font-size: 0.95rem;">- The Community Care Team</span>
+                    </p>
+                    <button class="btn-translate" onclick="toggleTranslation('trans-14-1')">✨ Mở dịch đoạn này</button>
+                    <div class="translation-box" id="trans-14-1">
+                        Chúng tôi đang bắt đầu một chiến dịch mới để giúp đỡ những người vô gia cư trong thành phố của chúng ta. Nhiều người không có thức ăn, quần áo hoặc nơi để ngủ. Chúng tôi muốn quyên góp quần áo ấm, chăn sạch và thức ăn. Bạn cũng có thể quyên góp tiền hoặc thời gian của mình để giúp đỡ. Vui lòng mang đồ quyên góp của bạn đến sảnh trường từ thứ Hai đến thứ Sáu, 9 giờ sáng đến 5 giờ chiều. Hãy cùng nhau hành động và tạo nên sự khác biệt. Giúp đỡ người khác là một việc làm tử tế và quan trọng. Cảm ơn sự hỗ trợ và quan tâm của bạn!
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Email: My activities last summer</h3>
+                    <p class="passage-text">
+                        To: linda@gmail.com<br>
+                        Subject: My activities last summer<br><br>
+                        Dear Linda,<br>
+                        I’m fine. Last summer, I participated <span class="interactive-blank" data-ans="in" onclick="revealInlineBlank(this)">[ (1) ? ]</span> the school volunteer club and we did <span class="interactive-blank" data-ans="some" onclick="revealInlineBlank(this)">[ (2) ? ]</span> activities for the local community. We cleaned parks and <span class="interactive-blank" data-ans="helped" onclick="revealInlineBlank(this)">[ (3) ? ]</span> elderly people with their shopping. I did these things with my friends from the club. It was a lot of hard work, but I felt very happy and useful. It was a great <span class="interactive-blank" data-ans="experience" onclick="revealInlineBlank(this)">[ (4) ? ]</span>!<br>
+                        Talk soon,<br>Thanh
+                    </p>
+                    <button class="btn-translate" onclick="toggleTranslation('trans-14-2')">✨ Mở dịch đoạn này</button>
+                    <div class="translation-box" id="trans-14-2">
+                        Gửi Linda thân mến, Mình khỏe. Mùa hè năm ngoái, mình đã tham gia vào câu lạc bộ tình nguyện của trường và chúng mình đã thực hiện một số hoạt động cho cộng đồng địa phương. Chúng mình đã dọn dẹp công viên và giúp đỡ những người già đi mua sắm. Mình đã làm những việc này cùng với những người bạn trong câu lạc bộ của mình. Đó là một công việc vất vả, nhưng mình cảm thấy rất hạnh phúc và có ích. Đó là một trải nghiệm tuyệt vời! Nói chuyện sau nhé, Thanh.
+                    </div>
+                </div>
+            </div>
+
+            <div id="left-panel-15" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Fond of being a volunteer</h3>
+                    <p class="passage-text">
+                        I am very fond of being a volunteer because of many reasons. I feel satisfied that I will not waste my time and can help those <span class="interactive-blank" data-ans="Who" onclick="revealInlineBlank(this)">[ (1) ? ]</span> are in need. Voluntary work offers young people a lot of precious opportunities to increase independence and build the ability to deal <span class="interactive-blank" data-ans="with" onclick="revealInlineBlank(this)">[ (2) ? ]</span> challenges in different situations. Moreover, it is an ideal way to have better career development. We can <span class="interactive-blank" data-ans="gain" onclick="revealInlineBlank(this)">[ (3) ? ]</span> a lot of useful life skills through volunteering such as teamwork, problem-solving and time-management. Volunteering gives people free chances to try out new fields in order for us <span class="interactive-blank" data-ans="to find" onclick="revealInlineBlank(this)">[ (4) ? ]</span> the most appropriate future jobs. In addition, it helps to broaden our relationship by making new friends <span class="interactive-blank" data-ans="when" onclick="revealInlineBlank(this)">[ (5) ? ]</span> we join various activities of clubs or organisations.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Hoa Phuong Do Campaign</h3>
+                    <p class="passage-text">
+                        Every summer, Vietnamese secondary school students have the chance to participate in a campaign <span class="interactive-blank" data-ans="called" onclick="revealInlineBlank(this)">[ (1) ? ]</span> Hoa Phuong Do (The Red Flamboyant). This campaign aims at helping <span class="interactive-blank" data-ans="less" onclick="revealInlineBlank(this)">[ (2) ? ]</span> fortunate people in the societies. Students can take part in many activities. For example, they can organize summer activities for children, teach children <span class="interactive-blank" data-ans="how" onclick="revealInlineBlank(this)">[ (3) ? ]</span> to swim <span class="interactive-blank" data-ans="or" onclick="revealInlineBlank(this)">[ (4) ? ]</span> provide review lessons. These activities help students contribute <span class="interactive-blank" data-ans="to" onclick="revealInlineBlank(this)">[ (5) ? ]</span> the community and <span class="interactive-blank" data-ans="grow" onclick="revealInlineBlank(this)">[ (6) ? ]</span> into helpful citizens in the future.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❸ Voluntary Service Overseas (VSO)</h3>
+                    <p class="passage-text">
+                        Each year volunteers from Great Britain work abroad: teachers, nurses, engineers, people with special skills. They do not go for money. Volunteers from Voluntary Service Overseas (VSO) receive the <span class="interactive-blank" data-ans="same" onclick="revealInlineBlank(this)">[ (1) ? ]</span> pay as a local colleague.<br>&nbsp;&nbsp;&nbsp;&nbsp;VSO first <span class="interactive-blank" data-ans="started" onclick="revealInlineBlank(this)">[ (2) ? ]</span> in 1958 when 14 young school leavers went away for a year. Only three years later there were 176 volunteers in 25 <span class="interactive-blank" data-ans="different" onclick="revealInlineBlank(this)">[ (3) ? ]</span> countries, and ten years later there were 1,500 volunteers. At first, almost everybody <span class="interactive-blank" data-ans="Was" onclick="revealInlineBlank(this)">[ (4) ? ]</span> young, and without very much experience. But in the early sixties VSO reduced the number of young people, and more and more older, experienced people with different skills went abroad.<br>&nbsp;&nbsp;&nbsp;&nbsp;Now, more than 20,000 people from Britain have worked abroad as volunteers, some young, <span class="interactive-blank" data-ans="others" onclick="revealInlineBlank(this)">[ (5) ? ]</span> old, some highly skilled men and women. Abroad, they live simply, with the people of the country, and they return <span class="interactive-blank" data-ans="to" onclick="revealInlineBlank(this)">[ (6) ? ]</span> Britain with the greatest understanding of other people in other parts of the world.
+                    </p>
+                </div>
+            </div>
+
+            <div id="left-panel-16" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Community Service Requirement</h3>
+                    <p class="passage-text">
+                        Many school nowadays require their students to spend an amount of time doing community service. Why? Because they hope those children will become caring people and see the values in giving their time and talents, and donating their toys, clothes, or money. Volunteering gives children a sense of responsibility because many people are depending on them for food, clothes, or shelter. Volunteer work can also help children learn important lessons about themselves and about life. For example, community work can make them realise what they are good at and what they enjoy doing most. Volunteer work can even help children decide what they want to do when they grow up. Finally, doing voluntary work can reduce stress and improve the children’s mental health because they might feel happier when they can bring happiness to other people. So what are you waiting for? Make a plan to start volunteer work today!
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ Volunteers in the US & Big Brothers</h3>
+                    <p class="passage-text">
+                        Each country has many good people who take care of others. For example, some students in the United States often spend many hours as volunteers in hospitals, orphanages or homes for the elderly. <strong style="color: var(--primary); font-size: 1.2rem; text-decoration: underline;">They</strong> read books to the people in these places, or they just visit them and play games with them or listen to their problems.<br><br>
+                        Other young volunteers go and work in the homes of people who are sick or old. They paint, clean up, or repair their houses, and do the shopping. For boys who don’t have fathers, there is an organization called Big Brothers. College students and other men take these boys to basketball games or on fishing trips and help them to get to know things those boys usually learn from their fathers.<br><br>
+                        Each city has a number of clubs where boys and girls can go and play games. Some of these clubs show movies or hold short trips to the mountains, the beaches, museums, or other places of interest. Most of these clubs use a lot of students as volunteers because they are young enough to understand the problems of younger boys and girls.
+                    </p>
+                </div>
+            </div>
+
+            <div id="left-panel-17" class="exercise-panel">
+                <div class="card">
+                    <h3 class="passage-title">❶ Letter to Mary from Mai</h3>
+                    <p class="passage-text">
+                        Dear Mary,<br>
+                        Today I will tell you about my volunteer work.<br>
+                        <span class="interactive-blank" data-ans="The volunteer work has become popular in Vietnam" onclick="revealInlineBlank(this)">[ Blank 1 ]</span>. Many people have done the volunteer work and I have too. At my age, I can’t donate blood <span class="interactive-blank" data-ans="so I often donate books, toys and clothes" onclick="revealInlineBlank(this)">[ Blank 2 ]</span> to street children and homeless people. I often do this work with my mother. Last Sunday, I donated books and clothes to a charity organization. I met the orphans there. They were so lovely. I played with them and they were so happy. <span class="interactive-blank" data-ans="Some people think that doing volunteer work is waste of time but in my opinion" onclick="revealInlineBlank(this)">[ Blank 3 ]</span>, it helps me relax after school <span class="interactive-blank" data-ans="and I feel very happy to bring happiness to them" onclick="revealInlineBlank(this)">[ Blank 4 ]</span>.<br>
+                        What do you think about volunteer work? Look forward to hearing from you.<br>Best regards,<br>Mai
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 class="passage-title">❷ What is Community Service?</h3>
+                    <p class="passage-text">
+                        Community service is work done by a person or group of people that benefits others. <span class="interactive-blank" data-ans="It is often done near the area where you live" onclick="revealInlineBlank(this)">[ Blank 1 ]</span>, so your own community gets the benefits of your work. You do not get paid to perform community service, <span class="interactive-blank" data-ans="but get to learn a lot" onclick="revealInlineBlank(this)">[ Blank 2 ]</span>. Community service can help many different groups of people, even animals and the environment. <span class="interactive-blank" data-ans="Community service is often organized through a local group" onclick="revealInlineBlank(this)">[ Blank 3 ]</span>, such as a place of worship, school, or non-profit organization, <span class="interactive-blank" data-ans="or you can start your own community service projects" onclick="revealInlineBlank(this)">[ Blank 4 ]</span>. Community service can even involve raising funds by donating used goods or selling used goods like clothing.<br> Many people participate in community service because they enjoy helping others and improving their community.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="split-side right-side" id="right-questions-viewport">
+            </div>
+    </div>
+
+    <div id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary); font-weight:900; margin-bottom: 12px;">🎉 KẾT QUẢ BÀI LÀM HỆ THỐNG 🎉</h2>
+            <h1 id="modal-score" style="font-size: 3.5rem; color: var(--secondary-dark); margin-bottom: 12px;">0/0</h1>
+            <p id="modal-eval" style="font-weight:700; font-size:1.05rem; color:#475569; margin-bottom:24px; line-height:1.5;"></p>
+            <button class="btn btn-3d-secondary" onclick="closeResultModal()">Xem lại lỗi sai của em</button>
+        </div>
+    </div>
+
+    <script>
+        // Cơ sở dữ liệu độc lập cực kỳ chi tiết, điền đầy đủ đáp án trắc nghiệm không bị khuyết thiếu
+        const dbQuestions = {
+            "14": [
+                { id:"14_1", ex:"Ex 14 ❶", q:"Question 1:", opts:["Have","get","take","look"], correct:"Have", exp:"Động từ chỉ sự sở hữu cơ bản thích hợp ngữ cảnh văn bản: Many people do not have food, clothes... (Nhiều người không có thức ăn, quần áo...)." },
+                { id:"14_2", ex:"Ex 14 ❶", q:"Question 2:", opts:["Collect","collecting","to collect","collected"], correct:"to collect", exp:"Áp dụng quy tắc ngữ pháp cốt lõi: want + to + V-inf (Muốn thực hiện hành động gì)." },
+                { id:"14_3", ex:"Ex 14 ❶", q:"Question 3:", opts:["Donations","donate","donors","donated"], correct:"Donations", exp:"Sau tính từ sở hữu 'your' đóng vai trò định ngữ, chúng ta cần điền một danh từ phù hợp làm tân ngữ: donations (vật phẩm đóng góp, quyên góp)." },
+                { id:"14_4", ex:"Ex 14 ❶", q:"Question 4:", opts:["Of","from","to","with"], correct:"from", exp:"Sử dụng liên từ chỉ cặp mốc giới hạn thời gian cố định tương quan: from Monday to Friday (Từ thứ Hai cho đến thứ Sáu)." },
+                { id:"14_5", ex:"Ex 14 ❷", q:"Question 1:", opts:["Of","in","to","with"], correct:"in", exp:"Cấu trúc cụm động từ giới từ (Phrasal Verb) bất biến: participate in something (Tham gia tích cực vào hoạt động gì)." },
+                { id:"14_6", ex:"Ex 14 ❷", q:"Question 2:", opts:["Little","much","some","any"], correct:"some", exp:"'activities' là danh từ số nhiều đếm được, sử dụng từ định lượng 'some' trong câu khẳng định thông thường." },
+                { id:"14_7", ex:"Ex 14 ❷", q:"Question 3:", opts:["Helping","helped","help","will help"], correct:"helped", exp:"Hành động xảy ra nối tiếp hành động 'cleaned' trong quá khứ xác định 'Last summer', áp dụng thì quá khứ đơn (V-ed)." },
+                { id:"14_8", ex:"Ex 14 ❷", q:"Question 4:", opts:["Festival","parade","experience","skill"], correct:"experience", exp:"Dịch nghĩa tổng thể: It was a great experience! (Đó thực sự là một trải nghiệm vô cùng tuyệt vời và đáng nhớ!)." }
+            ],
+            "15": [
+                { id:"15_1", ex:"Ex 15 ❶", q:"Question 1:", opts:["Who","which","that","where"], correct:"Who", exp:"Đại từ quan hệ 'who' dùng thay thế đại diện cho danh từ chỉ người phía trước 'those' giữ chức vụ chủ ngữ trực tiếp trong mệnh đề quan hệ." },
+                { id:"15_2", ex:"Ex 15 ❶", q:"Question 2:", opts:["For","about","with","on"], correct:"with", exp:"Collocation bắt buộc: deal with challenges (đương đầu, xử lý các tình huống khó khăn, thử thách)." },
+                { id:"15_3", ex:"Ex 15 ❶", q:"Question 3:", opts:["Give","gain","grow","guide"], correct:"gain", exp:"Sự kết hợp từ tự nhiên (Collocation): gain useful life skills (tích lũy, gặt hái thêm nhiều kỹ năng sống hữu ích)." },
+                { id:"15_4", ex:"Ex 15 ❶", q:"Question 4:", opts:["Find","finding","to finding","to find"], correct:"to find", exp:"Cấu trúc mục đích nâng cao: in order for somebody + to V-inf (để cho ai đó thực hiện việc gì)." },
+                { id:"15_5", ex:"Ex 15 ❶", q:"Question 5:", opts:["When","because","although","after"], correct:"when", exp:"Trạng từ liên từ chỉ thời gian liên kết: kết bạn mới khi (when) tham gia chung vào các câu lạc bộ tổ chức." },
+                { id:"15_6", ex:"Ex 15 ❷", q:"Question 1:", opts:["calling","called","call","to call"], correct:"called", exp:"Rút gọn mệnh đề quan hệ mang sắc thái bị động: a campaign which is called Hoa Phuong Do -> a campaign called Hoa Phuong Do." },
+                { id:"15_7", ex:"Ex 15 ❷", q:"Question 2:", opts:["less","more","much","many"], correct:"less", exp:"Cụm từ mang ý nghĩa nhân văn xã hội: less fortunate people (những mảnh đời, những con người kém may mắn hơn trong xã hội)." },
+                { id:"15_8", ex:"Ex 15 ❷", q:"Question 3:", opts:["what","how","why","when"], correct:"how", exp:"Cấu trúc truyền đạt kỹ năng: teach children how to swim (hướng dẫn cho các em nhỏ cách bơi lội)." },
+                { id:"15_9", ex:"Ex 15 ❷", q:"Question 4:", opts:["then","moreover","or","but"], correct:"or", exp:"Liên từ đẳng lập thể hiện tính chất lựa chọn hoặc liệt kê các giải pháp song hành: teach children how to swim OR provide review lessons." },
+                { id:"15_10", ex:"Ex 15 ❷", q:"Question 5:", opts:["in","with","to","at"], correct:"to", exp:"Cấu trúc đi kèm động từ bắt buộc: contribute to something / the community (đóng góp sức mình cho cộng đồng)." },
+                { id:"15_11", ex:"Ex 15 ❷", q:"Question 6:", opts:["become","develop","grow","improve"], correct:"grow", exp:"Cấu trúc tích hợp giới từ: grow into helpful citizens (phát triển, trưởng thành để hóa thân trở thành những công dân có ích)." },
+                { id:"15_12", ex:"Ex 15 ❸", q:"Question 1:", opts:["Like","same","similar","sound like"], correct:"same", exp:"Cấu trúc so sánh bằng với danh từ: receive the same pay as... (nhận được mức thù lao/lương giống hệt như một đồng nghiệp địa phương)." },
+                { id:"15_13", ex:"Ex 15 ❸", q:"Question 2:", opts:["was starting","has started","started","starts"], correct:"started", exp:"Có mốc thời gian lịch sử xác định cụ thể trong quá khứ 'in 1958', bắt buộc sử dụng thì quá khứ đơn." },
+                { id:"15_14", ex:"Ex 15 ❸", q:"Question 3:", opts:["Homeless","rural","skillful","different"], correct:"different", exp:"Xét tính từ bổ nghĩa cho ngữ cảnh quy mô quốc tế: ở 25 quốc gia khác nhau (different countries)." },
+                { id:"15_15", ex:"Ex 15 ❸", q:"Question 4:", opts:["Was","is","were","are"], correct:"Was", exp:"Chủ ngữ là đại từ bất định 'everybody' luôn luôn được tính là ngôi số ít, trong quá khứ đi kèm động từ 'was'." },
+                { id:"15_16", ex:"Ex 15 ❸", q:"Question 5:", opts:["Other","another","the other","others"], correct:"others", exp:"Cấu trúc đại từ đối xứng bổ trợ song song: some young, others old (một số người thì trẻ tuổi, những người khác thì lại già dặn)." },
+                { id:"15_17", ex:"Ex 15 ❸", q:"Question 6:", opts:["In","to","at","for"], correct:"to", exp:"Động từ chỉ hướng chuyển dịch quay trở về: return to Britain (quay trở lại quốc gia Anh)." }
+            ],
+            "16": [
+                { id:"16_1", ex:"Ex 16 ❶", q:"Question 1: What is the main idea of the passage?", opts:["Schools should require community service from students.","Volunteering helps children learn important lessons and become caring individuals.","Children should donate their toys, clothes, or money.","Community service reduces stress and improves mental health."], correct:"Volunteering helps children learn important lessons and become caring individuals.", exp:"Ý chính toàn bài tập trung làm rõ các giá trị giáo dục tinh thần, giảm stress, thấu hiểu bản thân và bồi dưỡng lòng nhân ái của việc tình nguyện đối với trẻ." },
+                { id:"16_2", ex:"Ex 16 ❶", q:"Question 2: What does the word 'talents' in the passage mostly mean?", opts:["money","skills","time","toys"], correct:"skills", exp:"Từ 'talents' (tài năng, năng khiếu cá nhân) đồng nghĩa gần nhất với khái niệm 'skills' (các kỹ năng thực tế)." },
+                { id:"16_3", ex:"Ex 16 ❶", q:"Question 3: According to the passage, why do schools require students to do community service?", opts:["To make them feel happier.","To help them decide their future careers.","To encourage them to become caring people and value giving.","To reduce their stress and improve their mental health."], correct:"To encourage them to become caring people and value giving.", exp:"Dẫn chứng trực tiếp đoạn văn dòng 2: 'Because they hope those children will become caring people and see the values in giving...'" },
+                { id:"16_4", ex:"Ex 16 ❶", q:"Question 4: How can volunteer work help children learn about themselves?", opts:["It can teach them about different jobs.","It can show them what they are good at and enjoy doing.","It can help them make new friends.","It can provide them with food and shelter."], correct:"It can show them what they are good at and enjoy doing.", exp:"Thông tin xác thực ở giữa bài: 'community work can make them realise what they are good at and what they enjoy doing most.'" },
+                { id:"16_5", ex:"Ex 16 ❶", q:"Question 5: What is one potential benefit of voluntary work mentioned in the passage, besides learning and responsibility?", opts:["It can help children get better grades in school.","It can reduce stress and improve mental health.","It can provide a source of income for children.","It can help children find a permanent job."], correct:"It can reduce stress and improve mental health.", exp:"Dẫn chứng nằm ở gần câu kết thúc: 'Finally, doing voluntary work can reduce stress and improve the children’s mental health...'" },
+                { id:"16_6", ex:"Ex 16 ❷", q:"Question 1: What can be the best title for the passage?", opts:["Clubs for Young People","Volunteering in the United States","Help for the Elderly","Fun Trips for Children"], correct:"Volunteering in the United States", exp:"Nhan đề khái quát trọn vẹn nội dung các ví dụ từ học sinh sinh viên thực hiện các hoạt động công ích xã hội tại Hoa Kỳ." },
+                { id:"16_7", ex:"Ex 16 ❷", q:"Question 2: The word 'They' in paragraph 1 refers to _______.", opts:["Hospitals","Students","Orphanages","Elderly people"], correct:"Students", exp:"Đại từ nhân xưng 'They' thay thế làm chủ từ cho danh từ số nhiều đứng ngay trước: 'some students in the United States'." },
+                { id:"16_8", ex:"Ex 16 ❷", q:"Question 3: What kind of help do volunteers provide to sick or old people in their homes?", opts:["They paint, clean, repair houses, and do shopping.","They take them to basketball games or fishing trips.","They read books and play games with them.","They offer advice on their problems."], correct:"They paint, clean, repair houses, and do shopping.", exp:"Dẫn chứng ở đoạn số 2: 'Other young volunteers go and work in the homes of people who are sick or old. They paint, clean up, or repair their houses, and do the shopping.'" },
+                { id:"16_9", ex:"Ex 16 ❷", q:"Question 4: What is the purpose of the organization called 'Big Brothers'?", opts:["To provide financial support to fatherless boys.","To offer educational tutoring for young boys.","To provide male role models and activities for fatherless boys.","To take boys on trips to various places of interest."], correct:"To provide male role models and activities for fatherless boys.", exp:"Mục tiêu tổ chức nhằm mang đến hình mẫu người anh, người cha tinh thần hướng dẫn cho trẻ em mồ côi hoặc không có sự đồng hành của người bố." },
+                { id:"16_10", ex:"Ex 16 ❷", q:"Question 5: Why do many clubs for boys and girls use students as volunteers?", opts:["Because students are good at playing games.","Because students are young enough to understand younger children's problems.","Because students need to earn money.","Because students are looking for entertainment."], correct:"Because students are young enough to understand younger children's problems.", exp:"Căn cứ câu chốt hạ cuối bài viết: 'because they are young enough to understand the problems of younger boys and girls.'" }
+            ],
+            "17": [
+                { id:"17_1", ex:"Ex 17 ❶", q:"Ex 17 ❶ - Blank (1) tương ứng với câu nào?", opts:["A. and I feel very happy to bring happiness to them","B. The volunteer work has become popular in Vietnam","C. so I often donate books, toys and clothes","D. Some people think that doing volunteer work is waste of time but in my opinion"], correct:"B. The volunteer work has become popular in Vietnam", exp:"Vị trí câu mở đầu thư mang tính bao quát và giới thiệu hiện trạng chủ đề tình nguyện tại Việt Nam." },
+                { id:"17_2", ex:"Ex 17 ❶", q:"Ex 17 ❶ - Blank (2) tương ứng với câu nào?", opts:["A. and I feel very happy to bring happiness to them","B. The volunteer work has become popular in Vietnam","C. so I often donate books, toys and clothes","D. Some people think that doing volunteer work is waste of time but in my opinion"], correct:"C. so I often donate books, toys and clothes", exp:"Chỉ mối quan hệ nguyên nhân - kết quả: Vì ở độ tuổi này chưa thể hiến máu, NÊN tôi thường tặng sách vở, đồ chơi..." },
+                { id:"17_3", ex:"Ex 17 ❶", q:"Ex 17 ❶ - Blank (3) tương ứng với câu nào?", opts:["A. and I feel very happy to bring happiness to them","B. The volunteer work has become popular in Vietnam","C. so I often donate books, toys and clothes","D. Some people think that doing volunteer work is waste of time but in my opinion"], correct:"D. Some people think that doing volunteer work is waste of time but in my opinion", exp:"Phù hợp cấu trúc nhượng bộ phản bác lập luận trước dấu phẩy: Nhiều người nghĩ phí thời gian nhưng theo quan điểm của tôi..." },
+                { id:"17_4", ex:"Ex 17 ❶", q:"Ex 17 ❶ - Blank (4) tương ứng với câu nào?", opts:["A. and I feel very happy to bring happiness to them","B. The volunteer work has become popular in Vietnam","C. so I often donate books, toys and clothes","D. Some people think that doing volunteer work is waste of time but in my opinion"], correct:"A. and I feel very happy to bring happiness to them", exp:"Mệnh đề kết thúc bổ sung trạng thái cảm xúc hạnh phúc trọn vẹn khi đem lại niềm vui cho các em nhỏ mồ côi." },
+                { id:"17_5", ex:"Ex 17 ❷", q:"Ex 17 ❷ - Blank (1) tương ứng với câu nào?", opts:["A. but get to learn a lot","B. It is often done near the area where you live","C. or you can start your own community service projects","D. Community service is often organized through a local group"], correct:"B. It is often done near the area where you live", exp:"Tạo liên kết chặt chẽ về mặt không gian với vế liền sau: 'so your own community gets the benefits' (vùng cộng đồng của bạn hưởng lợi)." },
+                { id:"17_6", ex:"Ex 17 ❷", q:"Ex 17 ❷ - Blank (2) tương ứng với câu nào?", opts:["A. but get to learn a lot","B. It is often done near the area where you live","C. or you can start your own community service projects","D. Community service is often organized through a local group"], correct:"A. but get to learn a lot", exp:"Mệnh đề tương phản biểu đạt sâu sắc giá trị: Bạn không được trả tiền để làm dịch vụ cộng đồng, NHƯNG học hỏi được vô số điều." },
+                { id:"17_7", ex:"Ex 17 ❷", q:"Ex 17 ❷ - Blank (3) tương ứng với câu nào?", opts:["A. but get to learn a lot","B. It is often done near the area where you live","C. or you can start your own community service projects","D. Community service is often organized through a local group"], correct:"D. Community service is often organized through a local group", exp:"Làm rõ phương thức quản lý hành chính trước khi liệt kê danh sách các tổ chức như: trường học, nơi thờ tự, phi lợi nhuận." },
+                { id:"17_8", ex:"Ex 17 ❷", q:"Ex 17 ❷ - Blank (4) tương ứng với câu nào?", opts:["A. but get to learn a lot","B. It is often done near the area where you live","C. or you can start your own community service projects","D. Community service is often organized through a local group"], correct:"C. or you can start your own community service projects", exp:"Đưa ra một lựa chọn song song đối ứng: Hoặc thông qua các nhóm có sẵn, HOẶC bạn tự đứng ra khởi xướng dự án của riêng mình." }
+            ]
+        };
+
+        let currentActiveChặng = "14";
+        let userPickedAnswers = {};
+
+        // Thuật toán xáo trộn vị trí đáp án để tăng độ tư duy khách quan khi làm bài
+        function shuffleOptions(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function switchExercise(chặngNum) {
+            currentActiveChặng = chặngNum;
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.includes(chặngNum)) tab.classList.add('active');
+            });
+
+            document.querySelectorAll('.left-side .exercise-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.getElementById(`left-panel-${chặngNum}`).classList.add('active');
+
+            renderQuestionsForChặng(chặngNum);
+        }
+
+        function renderQuestionsForChặng(chặngNum) {
+            const viewport = document.getElementById('right-questions-viewport');
+            viewport.innerHTML = "";
+
+            const listQ = dbQuestions[chặngNum];
+            if(!listQ) return;
+
+            listQ.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                // Bản sao mảng lựa chọn để tiến hành trộn ngẫu nhiên tránh học vẹt
+                const randomized = shuffleOptions([...item.opts]);
+                let optsHTML = "";
+                randomized.forEach(o => {
+                    let extraClass = "";
+                    let isDisable = "";
+                    if (userPickedAnswers[item.id]) {
+                        isDisable = "style='pointer-events: none;'";
+                        if (o === item.correct) extraClass = "correct";
+                        else if (o === userPickedAnswers[item.id].selected) extraClass = "wrong";
+                    }
+                    optsHTML += `<button class="option-btn ${extraClass}" ${isDisable} onclick="evaluateUserClick(this, '${o}', '${item.correct}', '${item.id}')">${o}</button>`;
+                });
+
+                let expVisible = userPickedAnswers[item.id] ? "style='display:block;'" : "";
+
+                card.innerHTML = `
+                    <div class="question-block" id="block-${item.id}">
+                        <div class="question-header">
+                            <span class="badge-ex">${item.ex}</span>
+                            <span>${item.q}</span>
+                        </div>
+                        <div class="options-grid">${optsHTML}</div>
+                        <div class="explanation" id="exp-box-${item.id}" ${expVisible}>
+                            <strong>👩‍🏫 LỜI GIẢI CHI TIẾT:</strong> ${item.exp}
+                        </div>
+                    </div>
+                `;
+                viewport.appendChild(card);
+            });
+        }
+
+        function revealInlineBlank(el) {
+            if (el.classList.contains('revealed')) return;
+            el.textContent = " " + el.getAttribute('data-ans') + " ";
+            el.classList.add('revealed');
+            triggerSynthesizedSound('correct');
+        }
+
+        function toggleTranslation(id) {
+            const box = document.getElementById(id);
+            if(box.style.display === 'block') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'block';
+            }
+        }
+
+        // Tạo tần số âm thanh AudioContext trực tiếp từ trình duyệt độc lập không cần file mạng bên ngoài
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function triggerSynthesizedSound(status) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (status === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // Note C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // Note E5
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        // Hiệu ứng pháo hoa giấy chúc mừng khi đạt câu trả lời chính xác
+        function executeConfettiBurst() {
+            const canvas = document.getElementById('canvas-confetti');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let elements = [];
+            for (let i = 0; i < 45; i++) {
+                elements.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 6 + 6,
+                    color: `hsl(${Math.random() * 360}, 90%, 65%)`
+                });
+            }
+            function anim() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                elements.forEach(p => {
+                    p.y += 6;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                    if (p.y < canvas.height) alive = true;
+                });
+                if (alive) requestAnimationFrame(anim);
+            }
+            anim();
+        }
+
+        function evaluateUserClick(btn, selectedOption, correctOption, qId) {
+            const block = document.getElementById(`block-${qId}`);
+            const siblingBtns = block.querySelectorAll('.option-btn');
+            const expBox = document.getElementById(`exp-box-${qId}`);
+
+            siblingBtns.forEach(b => b.style.pointerEvents = 'none');
+            let isRight = (selectedOption === correctOption || selectedOption.includes(correctOption));
+            userPickedAnswers[qId] = { selected: selectedOption, isCorrect: isRight };
+
+            if (isRight) {
+                btn.classList.add('correct');
+                triggerSynthesizedSound('correct');
+                executeConfettiBurst();
+
+                // Đồng bộ hiển thị từ khóa lên ô trống bên trái tương ứng
+                document.querySelectorAll(`#left-panel-${currentActiveChặng} .interactive-blank`).forEach(blank => {
+                    let textClean = selectedOption.split('. ').pop().trim().toLowerCase();
+                    let ansClean = blank.getAttribute('data-ans').trim().toLowerCase();
+                    if(ansClean.includes(textClean) || textClean.includes(ansClean)) {
+                        blank.textContent = " " + blank.getAttribute('data-ans') + " ";
+                        blank.classList.add('revealed');
+                    }
+                });
+            } else {
+                btn.classList.add('wrong');
+                triggerSynthesizedSound('wrong');
+                siblingBtns.forEach(b => {
+                    if (b.textContent.trim() === correctOption || b.textContent.includes(correctOption)) b.classList.add('correct');
+                });
+            }
+            expBox.style.display = 'block';
+        }
+
+        // Quản lý hệ thống đếm ngược thời gian làm bài
+        let secondsLeft = 900;
+        let countdownTimer = null;
+        let isTimerActive = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!isTimerActive) {
+                isTimerActive = true;
+                btn.textContent = "TẠM DỪNG THỜI GIAN";
+                countdownTimer = setInterval(() => {
+                    secondsLeft--;
+                    let min = Math.floor(secondsLeft / 60);
+                    let sec = secondsLeft % 60;
+                    document.getElementById('timer-display').textContent = `${min < 10 ? '0'+min : min}:${sec < 10 ? '0'+sec : sec}`;
+                    if (secondsLeft <= 0) {
+                        clearInterval(countdownTimer);
+                        submitExam();
+                    }
+                }, 1000);
+            } else {
+                isTimerActive = false;
+                btn.textContent = "TIẾP TỤC LÀM BÀI";
+                clearInterval(countdownTimer);
+            }
+        }
+
+        function submitExam() {
+            clearInterval(countdownTimer);
+            let totalRequired = 0;
+            let finalScore = 0;
+
+            for (let path in dbQuestions) {
+                totalRequired += dbQuestions[path].length;
+            }
+            for (let qId in userPickedAnswers) {
+                if (userPickedAnswers[qId].isCorrect === true) finalScore++;
+            }
+
+            document.getElementById('modal-score').textContent = `${finalScore}/${totalRequired}`;
+            let rating = finalScore / totalRequired >= 0.85 ? "Xuất sắc! Em đã nắm cực kỳ vững toàn bộ từ vựng và cấu trúc ngữ pháp của chủ đề Volunteering & Community Service." : "Khá tốt! Em hãy rà soát lại các câu trả lời chưa đúng ở các tab để ghi nhớ sâu lời giải của cô nhé.";
+            document.getElementById('modal-eval').textContent = rating;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        window.onload = function() {
+            renderQuestionsForChặng("14");
+        };
+    </script>
+</body>
+</html>
